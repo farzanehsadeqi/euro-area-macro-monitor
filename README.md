@@ -4,8 +4,8 @@ This data analysis tool visits major economic websites daily to download and org
 Automated ETL pipeline collecting macro and financial indicators from the
 ECB Data Portal, Eurostat, and FRED. Using GitHub Actions, this program is configured to run automatically every day without manual intervention, ensuring the latest statistics and figures are always kept up to date.
 
-**Last updated:** 2026-12-05 15:06 UTC
-**Observations stored:** 8,318
+**Last updated:** 2026-12-06 15:07 UTC
+**Observations stored:** 8,319
 
 ## Indicators
 
@@ -21,7 +21,7 @@ sides of the Atlantic.
 
 | Series | Source | Frequency | Latest date | Latest value |
 |---|---|---|---|---|
-| `ecb_policy_rate` | ecb | daily | 2026-12-05 | 2.65 |
+| `ecb_policy_rate` | ecb | daily | 2026-12-06 | 2.65 |
 | `eur_usd` | ecb | daily | 2026-12-04 | 1.08 |
 | `hicp_euro_area` | eurostat | monthly | 2025-12-01 | 2 |
 | `unemployment_euro_area` | eurostat | monthly | 2026-10-01 | 6.6 |
