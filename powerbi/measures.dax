@@ -1,0 +1,131 @@
+// ============================================================
+//  Euro Area Macro Monitor — DAX measures
+//  Paste each measure into Power BI Desktop: Home > New measure
+//  Put them all in the fct_observations table.
+// ============================================================
+
+// ---------- Core ----------
+
+// The last date that actually has data in the current filter context.
+// Monthly and daily series end on different dates, so a fixed TODAY()
+// reference would blank out every monthly card.
+Latest Date =
+CALCULATE ( MAX ( fct_observations[observation_date] ) )
+
+// The value on that date. This is the building block for every card.
+Latest Value =
+VAR LastDateWithData = [Latest Date]
+RETURN
+    CALCULATE (
+        SUM ( fct_observations[value] ),
+        fct_observations[observation_date] = LastDateWithData
+    )
+
+// How far behind the data is. Most dashboards hide this; showing it is what
+// tells the reader that the inflation figure on screen describes a month
+// that ended some time ago.
+Publication Lag (days) =
+VAR LastDateWithData = [Latest Date]
+RETURN
+    IF ( NOT ISBLANK ( LastDateWithData ), DATEDIFF ( LastDateWithData, TODAY (), DAY ) )
+
+// ---------- Indicator pickers ----------
+// REMOVEFILTERS is deliberate: without it these return blank inside a
+// matrix or a chart already sliced to a different indicator.
+
+EA Policy Rate =
+CALCULATE (
+    [Latest Value],
+    REMOVEFILTERS ( dim_indicator ),
+    dim_indicator[indicator_key] = "ecb_policy_rate"
+)
+
+US Policy Rate =
+CALCULATE (
+    [Latest Value],
+    REMOVEFILTERS ( dim_indicator ),
+    dim_indicator[indicator_key] = "us_fed_funds_rate"
+)
+
+EA Inflation =
+CALCULATE (
+    [Latest Value],
+    REMOVEFILTERS ( dim_indicator ),
+    dim_indicator[indicator_key] = "hicp_euro_area"
+)
+
+US Inflation =
+CALCULATE (
+    [Latest Value],
+    REMOVEFILTERS ( dim_indicator ),
+    dim_indicator[indicator_key] = "us_cpi_yoy"
+)
+
+EA Unemployment =
+CALCULATE (
+    [Latest Value],
+    REMOVEFILTERS ( dim_indicator ),
+    dim_indicator[indicator_key] = "unemployment_euro_area"
+)
+
+EUR USD =
+CALCULATE (
+    [Latest Value],
+    REMOVEFILTERS ( dim_indicator ),
+    dim_indicator[indicator_key] = "eur_usd"
+)
+
+// ---------- Divergence ----------
+
+Policy Rate Spread = [EA Policy Rate] - [US Policy Rate]
+
+Inflation Gap = [EA Inflation] - [US Inflation]
+
+// Nominal policy rate minus inflation. This is the measure that carries the
+// argument: a 3% rate against 5% inflation is expansionary, not restrictive,
+// and the two central banks reached restrictive territory at different times.
+EA Real Rate = [EA Policy Rate] - [EA Inflation]
+
+US Real Rate = [US Policy Rate] - [US Inflation]
+
+Real Rate Spread = [EA Real Rate] - [US Real Rate]
+
+// ---------- Against target ----------
+
+EA Inflation vs Target =
+VAR Target =
+    CALCULATE (
+        MAX ( dim_region[inflation_target_pct] ),
+        REMOVEFILTERS ( dim_region ),
+        dim_region[region_key] = "EA"
+    )
+RETURN [EA Inflation] - Target
+
+US Inflation vs Target =
+VAR Target =
+    CALCULATE (
+        MAX ( dim_region[inflation_target_pct] ),
+        REMOVEFILTERS ( dim_region ),
+        dim_region[region_key] = "US"
+    )
+RETURN [US Inflation] - Target
+
+// ---------- Generic, for a matrix sliced by indicator ----------
+
+// Change on the same month a year earlier. Only meaningful for levels and
+// indices; for a series already published as an annual rate it would be the
+// change in the rate, which is a different thing.
+Value YoY Change =
+VAR CurrentValue = [Latest Value]
+VAR PriorValue =
+    CALCULATE (
+        [Latest Value],
+        DATEADD ( dim_date[date_key], -1, YEAR )
+    )
+RETURN CurrentValue - PriorValue
+
+// Guards against the index-versus-rate trap: us_cpi sits around 337 while
+// euro area inflation sits around 3.7, and nothing stops a careless visual
+// plotting them on one axis. Use this as a visual-level filter = 1.
+Is Rate =
+IF ( SELECTEDVALUE ( dim_indicator[measure_type] ) = "rate", 1, 0 )
