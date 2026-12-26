@@ -94,23 +94,58 @@ happened: `hicp_euro_area` stopped returning new observations after December
 It is configured to warn rather than fail. A stale upstream source is not a
 reason to block every other series from updating.
 
-## Known issues
+## A worked example: the series that silently stopped
 
-**`hicp_euro_area` is frozen at December 2025.** The likely cause is that
-Eurostat retired the `EA20` aggregate when the twenty-first member joined;
-`une_rt_m` already only accepts `EA21`. To confirm and fix:
+This is the failure the staleness test was written for, and it had already
+happened by the time the test existed.
 
-```bash
-python scripts/check_sources.py
-```
+`hicp_euro_area` last returned a new observation on 7 October 2026. For two
+and a half months the workflow ran every morning, every test passed, the
+repository committed, the charts regenerated — and euro area inflation sat
+frozen at its December 2025 value. Nothing in the pipeline was broken. The
+API answered with HTTP 200 and a well-formed response every single day. It
+simply had nothing new in it.
 
-That lists the geo codes each Eurostat dataset currently publishes. If `EA20`
-is gone, change `filters` for `hicp_euro_area` in `src/monitor/config.py` and
-update `geo_coverage` to match.
+Diagnosis took three rounds, each ruling out a hypothesis:
 
-**Euro area aggregates differ between series.** Inflation is published for
-EA20 and unemployment for EA21, so the two do not cover an identical set of
-countries. `dim_indicator.geo_coverage` records this per series rather than
+1. **A retired geo code?** `scripts/check_sources.py` showed `EA20` was still
+   accepted — but Eurostat labels it *"Euro area – 20 countries (2023-2025)"*.
+   The fixed-composition aggregates are closed by construction: each one ends
+   when the next member joins. Switching to `EA`, the changing-composition
+   aggregate, extended the history back to 1997 and still stopped at
+   December 2025.
+
+2. **A retired dataset?** `prc_hicp_midx` and `prc_hicp_mmor` stopped at the
+   same month, and so did the ECB's own `ICP` series — the ECB republishes
+   Eurostat's figures, so it was never an independent fallback.
+
+3. **A migrated classification.** Eurostat's catalogue settled it. The titles
+   now read *"HICP - monthly data (annual rate of change) **(1997-2025)**"*:
+   the whole `prc_hicp_*` family is closed, replaced by `prc_hicp_minr` under
+   the ECOICOP version 2 classification.
+
+Three things changed in the replacement, and any one of them would have made a
+blind guess fail: the dimension is `coicop18` rather than `coicop`, all-items
+is `TOTAL` rather than `CP00`, and a 2025=100 base was added.
+
+Because the definition changed rather than merely extending, the incremental
+loader would have appended the new series after the old one with an invisible
+seam where the two conventions meet. `scripts/refetch_series.py` drops a
+series and fetches its whole history again, which is the right tool whenever
+a source definition changes.
+
+**What to take from it.** A pipeline that keeps running while one series
+quietly ages is worse than one that crashes, because nothing tells you. The
+test that catches it compares each series' latest observation against its
+expected publication lag, and that is the single most valuable test in this
+project. Everything else guards against code that is wrong today; this one
+guards against the world changing underneath code that was right yesterday.
+
+**Still open.** Euro area inflation now comes from the changing-composition
+`EA` aggregate while unemployment uses `EA21`, a fixed composition
+back-calculated across history. Both are legitimate published conventions,
+but they are not the same set of countries, and
+`dim_indicator.geo_coverage` records which is which per series rather than
 leaving it implicit.
 
 ## Connecting Power BI

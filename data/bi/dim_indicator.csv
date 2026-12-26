@@ -1,7 +1,7 @@
 indicator_key,indicator_label,description,region_key,category,unit,measure_type,geo_coverage,source_system,frequency,is_derived
 ecb_policy_rate,ECB policy rate,"ECB main refinancing operations rate, the euro area policy rate",EA,Monetary policy,percent per annum,rate,Euro area,ecb,daily,false
 eur_usd,EUR/USD exchange rate,"ECB daily euro reference exchange rate, US dollars per euro",EA,Exchange rate,USD per EUR,ratio,EA (bilateral vs US),ecb,daily,false
-hicp_euro_area,Euro area inflation,"Euro area HICP, annual rate of change in percent",EA,Prices,"percent, year on year",rate,EA20,eurostat,monthly,false
+hicp_euro_area,Euro area inflation,"Euro area HICP, annual rate of change in percent",EA,Prices,"percent, year on year",rate,EA (changing composition),eurostat,monthly,false
 unemployment_euro_area,Euro area unemployment,"Euro area unemployment rate, seasonally adjusted, percent of labour force",EA,Labour market,percent of labour force,rate,EA21,eurostat,monthly,false
 us_cpi,US CPI (index),"US Consumer Price Index, all urban consumers, index 1982-84 = 100",US,Prices,"index, 1982-84 = 100",index,United States,fred,monthly,false
 us_cpi_yoy,US inflation,"US CPI annual rate of change, computed from the index in dbt",US,Prices,"percent, year on year",rate,United States,derived,monthly,true

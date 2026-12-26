@@ -55,10 +55,24 @@ SERIES = [
         "category": "Prices",
         "unit": "percent, year on year",
         "measure_type": "rate",
-        "geo_coverage": "EA20",
+        # This series froze at December 2025 and nothing noticed for two and a
+        # half months. The cause was not a bad code: Eurostat migrated HICP to
+        # the ECOICOP version 2 classification and closed the whole prc_hicp_*
+        # family, whose catalogue titles now read "(1997-2025)". The ECB
+        # republishes the same data, so its ICP series stops there too.
+        #
+        # prc_hicp_minr is the replacement, and three things changed with it:
+        # the dimension is coicop18 rather than coicop, all-items is TOTAL
+        # rather than CP00, and a 2025=100 base was added.
+        #
+        # geo is EA, the changing-composition aggregate -- the euro area as
+        # constituted at each point in time. The fixed-composition codes are
+        # closed by design: EA20 covers 2023-2025 and ends when the 21st
+        # member joins, which is the trap that caused this in the first place.
+        "geo_coverage": "EA (changing composition)",
         "source": "eurostat",
-        "dataset": "prc_hicp_manr",
-        "filters": {"geo": "EA20", "coicop": "CP00", "unit": "RCH_A"},
+        "dataset": "prc_hicp_minr",
+        "filters": {"geo": "EA", "coicop18": "TOTAL", "unit": "RCH_A"},
         "frequency": "monthly",
     },
     {
