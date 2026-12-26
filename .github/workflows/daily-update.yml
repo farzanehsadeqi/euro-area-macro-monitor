@@ -14,10 +14,10 @@ jobs:
 
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -26,22 +26,42 @@ jobs:
           pip install -r requirements.txt
           pip install -e .
 
-      - name: Run the pipeline
+      - name: Fetch new observations
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python scripts/run_pipeline.py
+
+      - name: Refresh indicator metadata seeds
+        run: python scripts/export_metadata.py
+
+      - name: Build the warehouse
+        working-directory: dbt
+        run: |
+          dbt seed --profiles-dir .
+          dbt run --profiles-dir .
+
+      # Data quality gates the publish step: if the warehouse is wrong, the
+      # old CSVs stay in place rather than being overwritten with bad ones.
+      # Staleness is configured to warn, so an upstream source that stops
+      # updating is reported without blocking everything else.
+      - name: Test the warehouse
+        working-directory: dbt
+        run: dbt test --profiles-dir .
+
+      - name: Export marts for Power BI
+        run: python scripts/export_for_bi.py
 
       - name: Rebuild charts
         run: python scripts/make_charts.py
 
       - name: Rebuild README
         run: python scripts/make_readme.py
-        
+
       - name: Commit updated data if it changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/processed/ output/ README.md
+          git add data/processed/ data/bi/ dbt/seeds/ output/ README.md
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else

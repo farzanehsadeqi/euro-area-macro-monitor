@@ -5,3 +5,5 @@ duckdb
 python-dotenv
 matplotlib
 pytest
+dbt-core
+dbt-duckdb

@@ -61,17 +61,40 @@ area codes across all datasets simultaneously, so the two series do not cover
 an identical population.
 
 ## How it works
-APIs -> fetch -> Parquet (data/processed/) -> DuckDB queries -> charts
 
+```
+APIs -> fetch -> Parquet -> dbt (DuckDB) -> star schema -> CSV for Power BI
+                                                        -> charts
+```
 
-- `src/monitor/config.py` — which indicators to collect
+- `src/monitor/config.py` — which indicators to collect, and what they mean
 - `src/monitor/sources/` — one module per API
 - `src/monitor/pipeline.py` — fetch and combine
 - `src/monitor/storage.py` — Parquet store with incremental loading
+- `dbt/` — staging, intermediate and mart models, plus data quality tests
+- `scripts/export_for_bi.py` — writes the marts to `data/bi/` for Power BI
 - `.github/workflows/daily-update.yml` — daily scheduled run
 
 Each observation carries a `vintage_date` recording when that figure was first
 published, so later revisions do not silently rewrite history.
+
+## Analytical layer
+
+The Parquet store is modelled into a star schema with dbt running on DuckDB:
+one fact table (`fct_observations`, one row per indicator per date) and three
+dimensions (`dim_indicator`, `dim_region`, `dim_date`), plus a flat monthly
+comparison table for the dashboard.
+
+Twenty-four tests run on every build. Beyond the usual uniqueness and
+referential checks, they cover plausible value ranges, gaps in the daily
+series, implausible day-on-day jumps, and — the one that matters most — any
+series that has silently stopped updating.
+
+The dimension tables are generated from `config.py`, so adding an indicator
+takes one entry there and no model changes.
+
+See [docs/data-model.md](docs/data-model.md) for the full model, the known
+data issues, and how to connect Power BI.
 
 ## Running it yourself
 
@@ -84,7 +107,17 @@ pip install -r requirements.txt
 pip install -e .
 
 cp .env.example .env               # then add your free FRED API key
-python scripts/run_pipeline.py
+
+python scripts/run_pipeline.py     # fetch new observations
+python scripts/export_metadata.py  # refresh the dimension seeds
+
+cd dbt
+dbt seed --profiles-dir .          # load the dimension seeds
+dbt run  --profiles-dir .          # build the warehouse
+dbt test --profiles-dir .          # 24 data quality tests
+cd ..
+
+python scripts/export_for_bi.py    # write data/bi/*.csv for Power BI
 python scripts/make_charts.py
 ```
 

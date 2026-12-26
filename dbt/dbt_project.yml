@@ -1,0 +1,26 @@
+name: 'macro_monitor'
+version: '1.0.0'
+profile: 'macro_monitor'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Resolved by DuckDB relative to the directory dbt runs in (this folder).
+  parquet_path: '../data/processed/observations.parquet'
+
+models:
+  macro_monitor:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  macro_monitor:
+    +quote_columns: false

@@ -2,18 +2,25 @@
 .venv/
 __pycache__/
 *.py[cod]
-.pythest_cache/
+.pytest_cache/
 **/*.egg-info/
 
 # Secrets
 .env
 
-# Data: raw is re-fetchable, processed is the source of truth
+# Data: raw is re-fetchable; processed Parquet is the source of truth and is
+# committed. The DuckDB warehouse is rebuilt from it, so it is not.
 data/raw/
 *.duckdb
 *.duckdb.wal
 
-# Generated output
+# dbt build artefacts
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# Generated output: charts and the BI extracts are committed so they are
+# visible on GitHub and reachable by Power BI.
 output/*
 !output/*.png
 !output/.gitkeep
