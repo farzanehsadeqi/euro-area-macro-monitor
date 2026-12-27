@@ -4,8 +4,43 @@ This data analysis tool visits major economic websites daily to download and org
 Automated ETL pipeline collecting macro and financial indicators from the
 ECB Data Portal, Eurostat, and FRED. Using GitHub Actions, this program is configured to run automatically every day without manual intervention, ensuring the latest statistics and figures are always kept up to date.
 
-**Last updated:** 2026-12-27 12:49 UTC
+**Last updated:** 2026-12-27 14:29 UTC
 **Observations stored:** 8,413
+
+## The dashboard
+
+Three pages in Power BI, connected to the CSV extracts this pipeline
+publishes, so they refresh from whatever the daily workflow last committed.
+
+**Overview** — where things stand now, and how old each reading is.
+
+![Overview page](docs/images/overview.png)
+
+That last table is the part most dashboards leave out. The policy rate on
+screen is a day old; euro area unemployment is nearly three months old.
+Putting the two side by side without saying so invites the reader to compare
+them as though they described the same moment.
+
+**Monetary policy** — nominal rates, then the same rates net of inflation.
+
+![Monetary policy page](docs/images/monetary-policy.png)
+
+The nominal series have a similar shape. The real ones do not, and that is
+the argument the page exists to make: both blocs went deeply negative
+through the inflation shock, but the euro area has stayed below zero while
+the US came back above it.
+
+**Prices and labour** — inflation against the 2% target, and unemployment.
+
+![Prices and labour page](docs/images/prices-and-labour.png)
+
+The series begin at different dates because the sources do: euro area
+inflation in 1997, unemployment in 2000, US inflation only in 2016, since
+the FRED pull starts in 2015 and a year-on-year figure needs twelve months
+behind it.
+
+Build instructions, the Power Query scripts, the DAX measures and the theme
+are in `powerbi/`.
 
 ## Indicators
 

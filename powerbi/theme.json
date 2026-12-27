@@ -1,0 +1,132 @@
+{
+  "name": "Euro Area Macro Monitor",
+  "dataColors": [
+    "#008391",
+    "#a8760f",
+    "#5562a8",
+    "#b9573f",
+    "#8a9a9b",
+    "#0b5f69",
+    "#7d5606",
+    "#1f7a4c"
+  ],
+  "background": "#ffffff",
+  "secondaryBackground": "#f1f6f5",
+  "foreground": "#10282b",
+  "foregroundNeutralSecondary": "#3a5356",
+  "foregroundNeutralTertiary": "#62797b",
+  "tableAccent": "#008391",
+  "good": "#1f7a4c",
+  "neutral": "#8a9a9b",
+  "bad": "#b0463a",
+  "maximum": "#008391",
+  "minimum": "#e6eded",
+  "textClasses": {
+    "callout": { "fontSize": 32, "fontFace": "Segoe UI Light", "color": "#0b5f69" },
+    "title":   { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#10282b" },
+    "header":  { "fontSize": 10, "fontFace": "Segoe UI Semibold", "color": "#10282b" },
+    "label":   { "fontSize": 9,  "fontFace": "Segoe UI", "color": "#62797b" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#ffffff" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#d5e0df" } }, "radius": 12 }],
+        "dropShadow": [{ "show": false }],
+        "visualHeader": [{ "show": false }],
+        "padding": [{ "left": 14, "right": 14, "top": 10, "bottom": 10 }],
+        "title": [{
+          "show": true,
+          "fontColor": { "solid": { "color": "#10282b" } },
+          "fontSize": 12,
+          "fontFamily": "Segoe UI Semibold",
+          "alignment": "left",
+          "background": { "solid": { "color": "#ffffff" } }
+        }],
+        "subTitle": [{
+          "show": true,
+          "fontColor": { "solid": { "color": "#62797b" } },
+          "fontSize": 9,
+          "fontFamily": "Segoe UI",
+          "alignment": "left"
+        }],
+        "categoryAxis": [{
+          "show": true,
+          "showAxisTitle": false,
+          "fontColor": { "solid": { "color": "#62797b" } },
+          "fontSize": 9,
+          "gridlineShow": false,
+          "lineColor": { "solid": { "color": "#d5e0df" } }
+        }],
+        "valueAxis": [{
+          "show": true,
+          "showAxisTitle": false,
+          "fontColor": { "solid": { "color": "#62797b" } },
+          "fontSize": 9,
+          "gridlineShow": true,
+          "gridlineColor": { "solid": { "color": "#e6eded" } },
+          "gridlineThickness": 1,
+          "gridlineStyle": "solid"
+        }],
+        "legend": [{
+          "show": true,
+          "position": "TopLeft",
+          "showTitle": false,
+          "fontColor": { "solid": { "color": "#3a5356" } },
+          "fontSize": 9
+        }],
+        "labels": [{ "color": { "solid": { "color": "#3a5356" } }, "fontSize": 9 }],
+        "lineStyles": [{ "strokeWidth": 2, "lineStyle": "solid", "showMarker": false }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#f3f6f5" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#e9efee" } }, "transparency": 0 }]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [{ "color": { "solid": { "color": "#0b5f69" } }, "fontSize": 32, "fontFamily": "Segoe UI Light" }],
+        "categoryLabels": [{ "show": true, "color": { "solid": { "color": "#62797b" } }, "fontSize": 9, "fontFamily": "Segoe UI" }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#ffffff" } }, "transparency": 0 }],
+        "items": [{ "fontColor": { "solid": { "color": "#3a5356" } }, "fontSize": 9 }]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "grid": [{
+          "gridHorizontal": true,
+          "gridHorizontalColor": { "solid": { "color": "#e6eded" } },
+          "gridVertical": false,
+          "rowPadding": 5,
+          "outlineColor": { "solid": { "color": "#d5e0df" } }
+        }],
+        "columnHeaders": [{
+          "fontColor": { "solid": { "color": "#10282b" } },
+          "backColor": { "solid": { "color": "#ffffff" } },
+          "fontSize": 9,
+          "fontFamily": "Segoe UI Semibold",
+          "outline": "BottomOnly"
+        }],
+        "values": [{
+          "fontColor": { "solid": { "color": "#3a5356" } },
+          "backColor": { "solid": { "color": "#ffffff" } },
+          "backColorSecondary": { "solid": { "color": "#f1f6f5" } },
+          "fontSize": 9
+        }],
+        "total": [{ "show": false }]
+      }
+    },
+    "textbox": {
+      "*": {
+        "background": [{ "show": false }],
+        "border": [{ "show": false }]
+      }
+    }
+  }
+}
