@@ -78,7 +78,33 @@ which is every matrix and most charts. It is not defensive clutter.
 **`Latest Date` rather than `TODAY()`.** Daily and monthly series end on
 different dates. Anchoring to today would blank out every monthly card.
 
-## 4. Pages
+## 4. Look and feel
+
+Two settings do more for the result than any amount of formatting visuals
+one at a time.
+
+**Import the theme.** *Design → Themes → Import theme*, and choose
+`euro_area_us_macro_intelligence_theme.json`. It sets the palette, the page
+background, borders, gridlines and type for every visual at once: teal for
+the euro area, gold for the United States. That pair was chosen because blue
+against yellow-brown stays distinguishable under all three common kinds of
+colour blindness, which Power BI's default blue-on-blue does not.
+
+**Set every page to 1280 x 720.** *Design → Page size → 1280 x 720 (HD)*.
+The default is 1920 x 1080, and with the layout given below the content
+occupies roughly 1260 x 620 of it, so everything huddles in one corner of a
+mostly empty canvas. Nothing else in this guide changes the result as much.
+
+One thing the theme cannot reach: the big number on a card uses Power BI's
+newer card visual, which the theme addresses under a different key. To
+colour it, select the card and set *Format → Visual → Callout* to
+`#0b5f69`.
+
+A series takes its colour from its order in the field well, so keep the
+euro area first in every chart. Otherwise the same bloc is teal in one chart
+and gold in the next.
+
+## 5. Pages
 
 Each page answers one question, and that division is not cosmetic. The cards
 read the star schema through the measures, which is related to `dim_date`.
@@ -160,7 +186,7 @@ If you ever build these from the star schema instead of the flat table, add
 euro area inflation is a rate around 3.7; nothing else stops them sharing an
 axis.
 
-## 5. Publishing
+## 6. Publishing
 
 *File → Publish → My workspace* puts it on Power BI Service. For scheduled
 refresh, the web source needs no gateway, so a daily refresh after 07:00 UTC
