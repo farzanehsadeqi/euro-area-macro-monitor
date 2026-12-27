@@ -1,0 +1,387 @@
+{
+  "name": "Macro Intelligence — Editorial Finance",
+  "dataColors": [
+    "#087F8C",
+    "#D49A28",
+    "#5367A5",
+    "#C65B4B",
+    "#5B8C72",
+    "#8B6AAE",
+    "#6F858B",
+    "#A8B6B8"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#172F3A",
+  "tableAccent": "#087F8C",
+  "good": "#27845A",
+  "neutral": "#D49A28",
+  "bad": "#C65B4B",
+  "maximum": "#087F8C",
+  "center": "#DCE8E8",
+  "minimum": "#F3D9D3",
+  "null": "#E8EEF0",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 31,
+      "fontWeight": "bold",
+      "color": "#172F3A"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "fontWeight": "bold",
+      "color": "#172F3A"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "fontWeight": "bold",
+      "color": "#294651"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#607780"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E1E9EA"
+              }
+            },
+            "radius": 10
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontFace": "Segoe UI Semibold",
+            "fontSize": 13,
+            "fontColor": {
+              "solid": {
+                "color": "#172F3A"
+              }
+            },
+            "alignment": "left",
+            "bold": true
+          }
+        ],
+        "subtitle": [
+          {
+            "show": true,
+            "fontFace": "Segoe UI",
+            "fontSize": 9,
+            "fontColor": {
+              "solid": {
+                "color": "#71868D"
+              }
+            }
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#667D84"
+              }
+            },
+            "labelFontSize": 9,
+            "titleColor": {
+              "solid": {
+                "color": "#526A72"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#EDF1F2"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#667D84"
+              }
+            },
+            "labelFontSize": 9,
+            "titleColor": {
+              "solid": {
+                "color": "#526A72"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#E9EFF0"
+              }
+            }
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#526A72"
+              }
+            },
+            "fontSize": 9,
+            "titleColor": {
+              "solid": {
+                "color": "#294651"
+              }
+            }
+          }
+        ],
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#294651"
+              }
+            },
+            "fontSize": 9
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F2F6F6"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#E7EEEE"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#6A8087"
+              }
+            },
+            "fontSize": 10
+          }
+        ],
+        "calloutValue": [
+          {
+            "fontFace": "Segoe UI Semibold",
+            "fontSize": 31,
+            "fontColor": {
+              "solid": {
+                "color": "#172F3A"
+              }
+            }
+          }
+        ],
+        "categoryLabels": [
+          {
+            "fontFace": "Segoe UI",
+            "fontSize": 10,
+            "color": {
+              "solid": {
+                "color": "#6A8087"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DCE7E8"
+              }
+            },
+            "radius": 12
+          }
+        ]
+      }
+    },
+    "multiRowCard": {
+      "*": {
+        "categoryLabels": [
+          {
+            "fontFace": "Segoe UI",
+            "fontSize": 10,
+            "color": {
+              "solid": {
+                "color": "#6A8087"
+              }
+            }
+          }
+        ],
+        "dataLabels": [
+          {
+            "fontFace": "Segoe UI Semibold",
+            "fontSize": 18,
+            "color": {
+              "solid": {
+                "color": "#172F3A"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [
+          {
+            "fontFace": "Segoe UI Semibold",
+            "fontSize": 10,
+            "fontColor": {
+              "solid": {
+                "color": "#294651"
+              }
+            }
+          }
+        ],
+        "items": [
+          {
+            "fontFace": "Segoe UI",
+            "fontSize": 10,
+            "fontColor": {
+              "solid": {
+                "color": "#526A72"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DCE7E8"
+              }
+            },
+            "radius": 8
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontFace": "Segoe UI Semibold",
+            "fontSize": 10,
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#234653"
+              }
+            }
+          }
+        ],
+        "values": [
+          {
+            "fontFace": "Segoe UI",
+            "fontSize": 9,
+            "fontColor": {
+              "solid": {
+                "color": "#294651"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ],
+        "grid": [
+          {
+            "gridVertical": false,
+            "gridHorizontal": true,
+            "rowPadding": 7,
+            "outlineColor": {
+              "solid": {
+                "color": "#E7EEEE"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "fontFace": "Segoe UI",
+        "fontSize": 11,
+        "fontColor": {
+          "solid": {
+            "color": "#294651"
+          }
+        }
+      }
+    }
+  }
+}

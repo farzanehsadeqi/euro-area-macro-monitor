@@ -84,7 +84,7 @@ Two settings do more for the result than any amount of formatting visuals
 one at a time.
 
 **Import the theme.** *Design → Themes → Import theme*, and choose
-`euro_area_us_macro_intelligence_theme.json`. It sets the palette, the page
+`macro_intelligence_editorial_theme.json`. It sets the palette, the page
 background, borders, gridlines and type for every visual at once: teal for
 the euro area, gold for the United States. That pair was chosen because blue
 against yellow-brown stays distinguishable under all three common kinds of
@@ -95,10 +95,11 @@ The default is 1920 x 1080, and with the layout given below the content
 occupies roughly 1260 x 620 of it, so everything huddles in one corner of a
 mostly empty canvas. Nothing else in this guide changes the result as much.
 
-One thing the theme cannot reach: the big number on a card uses Power BI's
-newer card visual, which the theme addresses under a different key. To
-colour it, select the card and set *Format → Visual → Callout* to
-`#0b5f69`.
+One thing the theme may not reach: the big number on a card. The theme
+styles the older `card` visual, while a card added recently is Power BI's
+newer card visual, which takes its colour from a different key. If a number
+comes out in the default grey rather than the theme's ink, select the card
+and set *Format → Visual → Callout* to `#172F3A`.
 
 A series takes its colour from its order in the field well, so keep the
 euro area first in every chart. Otherwise the same bloc is teal in one chart
