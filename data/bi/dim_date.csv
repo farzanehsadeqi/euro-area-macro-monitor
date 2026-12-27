@@ -10951,3 +10951,4 @@ date_key,year,quarter,month,month_name,year_month,month_start,quarter_start,day_
 2026-12-24,2026,4,12,December,2026-12,2026-12-01,2026-10-01,4,true
 2026-12-25,2026,4,12,December,2026-12,2026-12-01,2026-10-01,5,true
 2026-12-26,2026,4,12,December,2026-12,2026-12-01,2026-10-01,6,false
+2026-12-27,2026,4,12,December,2026-12,2026-12-01,2026-10-01,0,false
