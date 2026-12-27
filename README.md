@@ -3,16 +3,20 @@
 **The question this answers:** how do you keep euro area and US macroeconomic
 indicators under automatic watch, and notice when something meaningful shifts?
 
-Answering it by hand means visiting three statistical agencies, reconciling
-three different formats, and remembering to look. This project does it on a
-schedule instead, and tests the result so that a series which quietly stops
-updating is caught rather than plotted.
+Following both economies by hand is a daily chore: three statistical
+agencies, three different formats, and the need to remember to look. This
+project does it on a schedule instead. Every morning GitHub Actions
+downloads the latest rates and financial indices from the ECB Data Portal,
+Eurostat and FRED, organises them into a tested analytical warehouse, and
+refreshes a Power BI dashboard built around that question — no manual
+intervention, and the figures are ready for market analysis, research or
+financial programming rather than waiting to be collected.
 
-This data analysis tool visits major economic websites daily to download and organize the latest rates and financial indices, enabling you to use them for market analysis, research, or financial programming. 
-Automated ETL pipeline collecting macro and financial indicators from the
-ECB Data Portal, Eurostat, and FRED. Using GitHub Actions, this program is configured to run automatically every day without manual intervention, ensuring the latest statistics and figures are always kept up to date.
+The tests are the part worth pointing at. A series that has quietly stopped
+updating looks exactly like a series that has not changed, and this pipeline
+is written to tell the two apart.
 
-**Last updated:** 2026-12-27 15:24 UTC
+**Last updated:** 2026-12-27 15:26 UTC
 **Observations stored:** 8,413
 
 ## How it is built
