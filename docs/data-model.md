@@ -163,6 +163,10 @@ https://raw.githubusercontent.com/farzanehsadeqi/euro-area-macro-monitor/main/da
 ```
 
 In Power BI Desktop: *Get data → Web*, paste a URL, repeat for each table.
+The scripts in `powerbi/queries/` do this with the import culture pinned to
+`en-US`, and that matters more than it looks: these files write numbers with
+a decimal point, and a machine whose locale reads the point as a thousands
+separator loads 3.88 as 388 without any error. See `powerbi/README.md`.
 
 **Relationships to create** — all one-to-many, single direction, from the
 dimension to the fact:
@@ -228,19 +232,37 @@ RETURN DATEDIFF ( LastObs, TODAY (), DAY )
 
 ## Dashboard layout
 
-Three pages, built on the divergence story.
+Three pages. The division follows a constraint in the model rather than
+taste: the measures read the star schema, which is related to `dim_date`,
+while the charts read `mart_policy_divergence`, which is not. A slicer can
+drive one or the other, never both, so no page mixes them. Each page's
+slicer comes from the table its own visuals read.
 
-**Overview** — KPI cards for each bloc's policy rate, inflation and the
-EUR/USD rate, each with its publication lag; a line chart of the two policy
-rates since 2015; the spread as a bar chart below it on the same axis.
+**Overview** — where things stand now. Seven cards: each bloc's policy rate
+and inflation, the two gaps between them, and EUR/USD. Then a table of every
+series against its age in days.
 
-**Monetary policy** — nominal and real rates side by side. The real-rate chart
-is the one that carries the argument, because it shows the two central banks
-reaching restrictive territory at different times.
+That table began as a single card and had to become a table. The lag measure
+takes a maximum, so one card reports the freshest series: in late December
+2026 it read 1 day, while on the same screen unemployment was 87 days old
+and every inflation figure 56. The card did the opposite of its job.
 
-**Prices and labour** — inflation against the 2% target line for both blocs,
-and euro area unemployment. Use `measure_type = "rate"` as a filter so the raw
-US CPI index cannot accidentally be plotted on the same axis.
+**Monetary policy** — nominal rates, then real rates below. The real-rate
+chart carries the argument: both blocs went deeply negative through the
+inflation shock (euro area -9.4% in October 2022, US -8.4% in March), but
+the recovery parted, and over the two years to November 2026 the euro area
+averaged -0.2% against the US +1.0%.
+
+The `Real Rate Spread` card on that page will not equal the chart's last
+point. The card pairs each series' latest reading, so a policy rate from
+last week against inflation from last month; the chart pairs November with
+November. Both are right; the subtitle says which is which.
+
+**Prices and labour** — inflation for both blocs against a dashed line at 2,
+and euro area unemployment. The series begin at different dates (euro area
+inflation 1997, unemployment 2000, US inflation 2016, since the FRED pull
+starts in 2015 and a year-on-year figure needs twelve months behind it), so
+the slicer is left at roughly 2016 rather than full history.
 
 With ten or more series a line chart becomes unreadable, so prefer a sorted
 bar chart for comparisons at a point in time and keep lines for two or three

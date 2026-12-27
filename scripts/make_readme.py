@@ -55,10 +55,12 @@ sides of the Atlantic.
 |---|---|---|---|---|
 {table}
 
-Note on coverage: `hicp_euro_area` uses the EA20 aggregate (20 countries) while
-`unemployment_euro_area` uses EA21 (21 countries). Eurostat does not update
-area codes across all datasets simultaneously, so the two series do not cover
-an identical population.
+Note on coverage: the two euro area series are not built on the same
+population. `hicp_euro_area` uses `EA`, the changing-composition aggregate,
+which means the euro area as it stood on each date — eleven countries in
+1999, twenty today. `unemployment_euro_area` uses `EA21`, a fixed
+twenty-one-member aggregate applied to the whole history. Over a long window
+that is a changing population compared against a constant one.
 
 ## How it works
 

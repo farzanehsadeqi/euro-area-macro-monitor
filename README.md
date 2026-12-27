@@ -4,7 +4,7 @@ This data analysis tool visits major economic websites daily to download and org
 Automated ETL pipeline collecting macro and financial indicators from the
 ECB Data Portal, Eurostat, and FRED. Using GitHub Actions, this program is configured to run automatically every day without manual intervention, ensuring the latest statistics and figures are always kept up to date.
 
-**Last updated:** 2026-12-27 12:35 UTC
+**Last updated:** 2026-12-27 12:49 UTC
 **Observations stored:** 8,413
 
 ## Indicators
@@ -28,10 +28,12 @@ sides of the Atlantic.
 | `us_cpi` | fred | monthly | 2026-11-01 | 337.2 |
 | `us_fed_funds_rate` | fred | monthly | 2026-11-01 | 3.88 |
 
-Note on coverage: `hicp_euro_area` uses the EA20 aggregate (20 countries) while
-`unemployment_euro_area` uses EA21 (21 countries). Eurostat does not update
-area codes across all datasets simultaneously, so the two series do not cover
-an identical population.
+Note on coverage: the two euro area series are not built on the same
+population. `hicp_euro_area` uses `EA`, the changing-composition aggregate,
+which means the euro area as it stood on each date — eleven countries in
+1999, twenty today. `unemployment_euro_area` uses `EA21`, a fixed
+twenty-one-member aggregate applied to the whole history. Over a long window
+that is a changing population compared against a constant one.
 
 ## How it works
 
