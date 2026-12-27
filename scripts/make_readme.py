@@ -30,7 +30,15 @@ charts = "\n\n".join(
 
 stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
-readme = f"""# Euro Area Macro Monitor
+readme = f"""# Automated Macroeconomic Intelligence Platform — Euro Area & United States
+
+**The question this answers:** how do you keep euro area and US macroeconomic
+indicators under automatic watch, and notice when something meaningful shifts?
+
+Answering it by hand means visiting three statistical agencies, reconciling
+three different formats, and remembering to look. This project does it on a
+schedule instead, and tests the result so that a series which quietly stops
+updating is caught rather than plotted.
 
 This data analysis tool visits major economic websites daily to download and organize the latest rates and financial indices, enabling you to use them for market analysis, research, or financial programming. 
 Automated ETL pipeline collecting macro and financial indicators from the
@@ -38,6 +46,10 @@ ECB Data Portal, Eurostat, and FRED. Using GitHub Actions, this program is confi
 
 **Last updated:** {stamp}
 **Observations stored:** {len(df):,}
+
+## How it is built
+
+![Architecture](docs/images/architecture.svg)
 
 ## The dashboard
 

@@ -1,11 +1,23 @@
-# Euro Area Macro Monitor
+# Automated Macroeconomic Intelligence Platform — Euro Area & United States
+
+**The question this answers:** how do you keep euro area and US macroeconomic
+indicators under automatic watch, and notice when something meaningful shifts?
+
+Answering it by hand means visiting three statistical agencies, reconciling
+three different formats, and remembering to look. This project does it on a
+schedule instead, and tests the result so that a series which quietly stops
+updating is caught rather than plotted.
 
 This data analysis tool visits major economic websites daily to download and organize the latest rates and financial indices, enabling you to use them for market analysis, research, or financial programming. 
 Automated ETL pipeline collecting macro and financial indicators from the
 ECB Data Portal, Eurostat, and FRED. Using GitHub Actions, this program is configured to run automatically every day without manual intervention, ensuring the latest statistics and figures are always kept up to date.
 
-**Last updated:** 2026-12-27 14:29 UTC
+**Last updated:** 2026-12-27 15:24 UTC
 **Observations stored:** 8,413
+
+## How it is built
+
+![Architecture](docs/images/architecture.svg)
 
 ## The dashboard
 
