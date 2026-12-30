@@ -4380,6 +4380,7 @@ ecb_policy_rate,EA,2026-12-26,2026-12-26,2.9,rate,Monetary policy,daily,0
 ecb_policy_rate,EA,2026-12-27,2026-12-27,2.9,rate,Monetary policy,daily,0
 ecb_policy_rate,EA,2026-12-28,2026-12-28,2.9,rate,Monetary policy,daily,0
 ecb_policy_rate,EA,2026-12-29,2026-12-29,2.9,rate,Monetary policy,daily,0
+ecb_policy_rate,EA,2026-12-30,2026-12-30,2.9,rate,Monetary policy,daily,0
 eur_usd,EA,2015-01-02,2026-10-06,1.2043,ratio,Exchange rate,daily,4295
 eur_usd,EA,2015-01-05,2026-10-06,1.1915,ratio,Exchange rate,daily,4292
 eur_usd,EA,2015-01-06,2026-10-06,1.1914,ratio,Exchange rate,daily,4291
@@ -7449,6 +7450,7 @@ eur_usd,EA,2026-12-22,2026-12-23,1.069,ratio,Exchange rate,daily,1
 eur_usd,EA,2026-12-23,2026-12-24,1.0678,ratio,Exchange rate,daily,1
 eur_usd,EA,2026-12-24,2026-12-25,1.0695,ratio,Exchange rate,daily,1
 eur_usd,EA,2026-12-28,2026-12-28,1.0677,ratio,Exchange rate,daily,0
+eur_usd,EA,2026-12-29,2026-12-30,1.0662,ratio,Exchange rate,daily,1
 hicp_euro_area,EA,1997-01-01,2026-12-26,2.1,rate,Prices,monthly,10951
 hicp_euro_area,EA,1997-02-01,2026-12-26,1.8,rate,Prices,monthly,10920
 hicp_euro_area,EA,1997-03-01,2026-12-26,1.5,rate,Prices,monthly,10892
