@@ -29,12 +29,12 @@ is written to tell the two apart.
 
 | | |
 |---|---|
-| Observations stored | **8,420** |
+| Observations stored | **8,422** |
 | Data quality tests | **24** on every run |
 | Indicators collected | **6** from three public APIs, plus one derived |
 | History | **1997** to today |
 | Dashboard pages | **3** |
-| Last updated | 2026-12-31 13:50 UTC |
+| Last updated | 2027-01-01 14:25 UTC |
 
 ## System architecture
 
@@ -98,8 +98,8 @@ in the warehouse from the CPI index.
 
 | Series | Source | Frequency | Latest date | Latest value |
 |---|---|---|---|---|
-| `ecb_policy_rate` | ecb | daily | 2026-12-31 | 2.9 |
-| `eur_usd` | ecb | daily | 2026-12-30 | 1.06 |
+| `ecb_policy_rate` | ecb | daily | 2027-01-01 | 2.9 |
+| `eur_usd` | ecb | daily | 2026-12-31 | 1.058 |
 | `hicp_euro_area` | eurostat | monthly | 2026-11-01 | 3.7 |
 | `unemployment_euro_area` | eurostat | monthly | 2026-10-01 | 6.6 |
 | `us_cpi` | fred | monthly | 2026-11-01 | 337.2 |
